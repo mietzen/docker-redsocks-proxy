@@ -1,10 +1,11 @@
 FROM golang:1-trixie AS dnscrypt
 
-RUN apt-get update && apt-get install -y curl jq
-RUN DNSCRYPT_VERSION=$(curl -s https://api.github.com/repos/DNSCrypt/dnscrypt-proxy/releases/latest | jq -r .tag_name) \
-    && echo "Building dnscrypt-proxy version: $DNSCRYPT_VERSION" \
+ARG DNSCRYPT_VERSION=2.1.22
+
+RUN apt-get update && apt-get install -y curl
+RUN echo "Building dnscrypt-proxy version: $DNSCRYPT_VERSION" \
     && mkdir /build \
-    && curl -L "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/${DNSCRYPT_VERSION}.tar.gz" -o /dnscrypt-proxy.tar.gz \
+    && curl -fsSL "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/${DNSCRYPT_VERSION}.tar.gz" -o /dnscrypt-proxy.tar.gz \
     && tar --strip-components=1 -xf /dnscrypt-proxy.tar.gz -C /build
 
 WORKDIR /build/dnscrypt-proxy
